@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ふたりの算数・数学ドリル</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <div>
+          <p class="eyebrow">毎日10問、楽しくチャレンジ</p>
+          <h1>ふたりの算数・数学ドリル</h1>
+        </div>
+        <button class="ghost-button" id="open-parent" type="button">親モード</button>
+      </header>
+
+      <main>
+        <section class="panel setup-panel" id="setup-panel">
+          <div class="panel-heading">
+            <h2>はじめる準備</h2>
+            <p>子供を2人まで登録して、解く人・学年・問題の種類を選びます。</p>
+          </div>
+
+          <form class="kids-form" id="kids-form">
+            <label>
+              1人目の名前
+              <input id="child-1" maxlength="16" autocomplete="off" placeholder="例：はる">
+            </label>
+            <label>
+              2人目の名前
+              <input id="child-2" maxlength="16" autocomplete="off" placeholder="例：あお">
+            </label>
+            <button class="secondary-button" type="submit">名前を保存</button>
+          </form>
+
+          <div class="selector-block">
+            <p class="field-title">解く人</p>
+            <div class="segmented" id="child-options"></div>
+          </div>
+
+          <div class="grid-2">
+            <label>
+              学年
+              <select id="grade-select"></select>
+            </label>
+            <label>
+              問題の種類
+              <select id="unit-select"></select>
+            </label>
+          </div>
+
+          <button class="primary-button start-button" id="start-quiz" type="button">10問スタート</button>
+        </section>
+
+        <section class="panel quiz-panel hidden" id="quiz-panel">
+          <div class="quiz-top">
+            <div>
+              <p class="eyebrow" id="quiz-owner"></p>
+              <h2 id="quiz-title"></h2>
+            </div>
+            <div class="progress-pill" id="quiz-progress">1 / 10</div>
+          </div>
+
+          <div class="question-box">
+            <p id="question-text"></p>
+          </div>
+
+          <form id="answer-form" class="answer-form">
+            <label>
+              答え
+              <input id="answer-input" inputmode="decimal" autocomplete="off" placeholder="ここに入力">
+            </label>
+            <button class="primary-button" type="submit">答える</button>
+          </form>
+
+          <div class="feedback hidden" id="feedback"></div>
+        </section>
+
+        <section class="panel result-panel hidden" id="result-panel">
+          <div class="result-hero">
+            <p class="eyebrow">結果</p>
+            <h2 id="result-title"></h2>
+            <div class="score-badge" id="score-badge"></div>
+          </div>
+          <div class="result-grid">
+            <div>
+              <span>正解数</span>
+              <strong id="correct-count"></strong>
+            </div>
+            <div>
+              <span>間違えた問題</span>
+              <strong id="wrong-count"></strong>
+            </div>
+          </div>
+          <div id="wrong-review" class="wrong-review"></div>
+          <div class="actions">
+            <button class="secondary-button" id="retry-same" type="button">同じ問題の種類でもう一回</button>
+            <button class="ghost-button" id="back-home" type="button">ホームへ</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal hidden" id="parent-modal" aria-hidden="true">
+      <div class="modal-card">
+        <button class="close-button" id="close-parent" type="button" aria-label="閉じる">×</button>
+
+        <section id="password-view">
+          <h2>親モード</h2>
+          <p>学習の記録を見るにはパスワードを入力してください。</p>
+          <form id="password-form" class="password-form">
+            <input id="password-input" type="password" autocomplete="current-password" placeholder="初期パスワード: 1234">
+            <button class="primary-button" type="submit">見る</button>
+          </form>
+          <p class="small-note">初期パスワードは 1234 です。親モード内で変更できます。</p>
+        </section>
+
+        <section id="parent-view" class="hidden">
+          <div class="parent-heading">
+            <div>
+              <p class="eyebrow">学習レポート</p>
+              <h2>親モード</h2>
+            </div>
+            <button class="ghost-button" id="lock-parent" type="button">ロック</button>
+          </div>
+
+          <div class="parent-tools">
+            <label>
+              表示する子供
+              <select id="parent-child-select"></select>
+            </label>
+            <form id="password-change-form" class="password-change-form">
+              <label>
+                新しいパスワード
+                <input id="new-password" type="password" minlength="1" autocomplete="new-password">
+              </label>
+              <button class="secondary-button" type="submit">変更</button>
+            </form>
+          </div>
+
+          <div class="danger-zone">
+            <div>
+              <h3>データリセット</h3>
+              <p>これまでの点数、履歴、間違えた問題をすべて消します。子供の名前とパスワードは残ります。</p>
+            </div>
+            <button class="danger-button" id="reset-history" type="button">学習データをリセット</button>
+          </div>
+
+          <div class="stats-grid" id="stats-grid"></div>
+
+          <div class="report-section">
+            <h3>問題の種類別の正答率</h3>
+            <div id="unit-stats" class="unit-stats"></div>
+          </div>
+
+          <div class="report-section">
+            <h3>過去の履歴一覧</h3>
+            <div id="history-list" class="history-list"></div>
+          </div>
+
+          <div class="report-section">
+            <h3>間違えた問題一覧</h3>
+            <div id="mistake-list" class="mistake-list"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
